@@ -88,6 +88,8 @@
   .app-shot-meta .title { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 500; color: #24282F; line-height: 1.2; }
   .app-shot-body { font-size: 13.5px; line-height: 1.6; color: #4B5563; margin: 8px 0 0; }
   .app-shot-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15.5px; line-height: 1.5; color: #3D5A99; margin: 14px 0 0; padding-left: 12px; border-left: 2px solid rgba(61,90,153,.3); }
+  .app-grid .app-shot-frame { max-width: 88%; margin-left: auto; margin-right: auto; }
+  .app-more { margin: 34px 0 0; text-align: center; font-size: 13px; line-height: 1.7; letter-spacing: .02em; color: #6B7280; }
   .app-shot-warn { font-size: 12px; line-height: 1.5; color: #7A5A20; background: #F3EAD6; border-radius: 3px; padding: 10px 12px; margin: 14px 0 0; }
 
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px; }
@@ -200,7 +202,7 @@
   <section id="app" class="block wrap">
     <div class="block-head">
       <h2 data-i18n="app.title">The app in action</h2>
-      <span data-i18n="app.sub">Fridge scan · Menu generator · Substitutions · and much more</span>
+      <span data-i18n="app.sub">Index by ingredient · Portion adjustment · Shopping list</span>
     </div>
     <div class="app-grid">
 
@@ -211,9 +213,9 @@
           <div class="phone-tbd" data-i18n="phone.tbd">To be defined</div>
           <div class="phone-home"></div>
         </div>
-        <div class="app-shot-meta"><span class="num">01</span><span class="title" data-i18n="app1.title">Fridge Scan</span></div>
-        <p class="app-shot-body" data-i18n="app1.body">A quick video or photo of the fridge or a manual selection. The AI recognises the ingredients, asks for confirmation, then suggests the best recipes from the book you can make tonight.</p>
-        <p class="app-shot-quote" data-i18n="app1.quote">"I don't know what to cook for my kids tonight."</p>
+        <div class="app-shot-meta"><span class="num">01</span><span class="title" data-i18n="app1.title">Index by main ingredient</span></div>
+        <p class="app-shot-body" data-i18n="app1.body">An index of recipes sorted by main ingredient.</p>
+        <p class="app-shot-quote" data-i18n="app1.quote">"I've got a kilo of carrots."</p>
       </div>
 
       <div>
@@ -223,9 +225,9 @@
           <div class="phone-tbd" data-i18n="phone.tbd">To be defined</div>
           <div class="phone-home"></div>
         </div>
-        <div class="app-shot-meta"><span class="num">02</span><span class="title" data-i18n="app2.title">Menu Generator</span></div>
-        <p class="app-shot-body" data-i18n="app2.body">Complete menu ideas that account for the occasion, dietary constraints, the season and the harmony of starter, main and dessert. For example: Charlottes d'asperges → Poule au pot → Tarte Tatin.</p>
-        <p class="app-shot-quote" data-i18n="app2.quote">"I'm hosting three couples on Friday night, one of them eats halal."</p>
+        <div class="app-shot-meta"><span class="num">02</span><span class="title" data-i18n="app2.title">Automatic portion adjustment</span></div>
+        <p class="app-shot-body" data-i18n="app2.body">Quantities are recalculated automatically for the number of guests chosen.</p>
+        <p class="app-shot-quote" data-i18n="app2.quote">"The recipe serves four and there are nine of us."</p>
       </div>
 
       <div>
@@ -235,13 +237,14 @@
           <div class="phone-tbd" data-i18n="phone.tbd">To be defined</div>
           <div class="phone-home"></div>
         </div>
-        <div class="app-shot-meta"><span class="num">03</span><span class="title" data-i18n="app3.title">Ingredient Substitutions</span></div>
-        <p class="app-shot-body" data-i18n="app3.body">Missing an ingredient? The AI suggests a replacement and its ratio — labneh → Greek yoghurt + salt, butter → oil (0.8:1). The book already contains many; the app generates more.</p>
-        <p class="app-shot-quote" data-i18n="app3.quote">"I don't have labneh — what can I use instead?"</p>
-        <p class="app-shot-warn" data-i18n="app3.warn">AI-suggested substitution, not validated by Arthur and Thierry. Test it before relying on it.</p>
+        <div class="app-shot-meta"><span class="num">03</span><span class="title" data-i18n="app3.title">Automatic shopping list</span></div>
+        <p class="app-shot-body" data-i18n="app3.body">A shopping list generated automatically from a menu or from chosen recipes.</p>
+        <p class="app-shot-quote" data-i18n="app3.quote">"I always forget something and have to go back out."</p>
       </div>
 
     </div>
+
+    <p class="app-more" data-i18n="app.more">Fridge scan · Tips for finding rare ingredients · Weekly meal planner · and much more coming at a later date</p>
   </section>
 
   <section id="galerie" class="block wrap">
@@ -441,17 +444,17 @@
   "hero.note": "iOS · Android · Édition premium reliée",
   "hero.cover.alt": "Couverture du livre La Brélie — Recettes de Famille et Saveurs du Monde",
   "app.title": "L'application en action",
-  "app.sub": "Scan du frigo · Générateur de menus · Substitutions · et bien plus",
-  "app1.title": "Scan du frigo",
-  "app1.body": "Une courte vidéo ou une photo du frigo, ou une sélection manuelle. L'IA reconnaît les ingrédients, demande confirmation, puis propose les meilleures recettes du livre que vous pouvez préparer ce soir.",
-  "app1.quote": "«&nbsp;Je ne sais pas quoi cuisiner ce soir pour mes enfants.&nbsp;»",
-    "app2.title": "Générateur de menus",
-  "app2.body": "Des idées de menus complets qui tiennent compte de l'occasion, des contraintes alimentaires, de la saison et de l'harmonie entre l'entrée, le plat et le dessert. Par exemple&nbsp;: Charlottes d'asperges → Poule au pot → Tarte Tatin.",
-  "app2.quote": "«&nbsp;Je reçois trois couples vendredi soir, dont l'un mange halal.&nbsp;»",
-    "app3.title": "Substitutions d'ingrédients",
-  "app3.body": "Il vous manque un ingrédient&nbsp;? L'IA propose un remplacement et sa proportion&nbsp;: labneh → yaourt grec + sel, beurre → huile (0,8&nbsp;:&nbsp;1). Le livre en contient déjà beaucoup&nbsp;; l'application en génère d'autres.",
-  "app3.quote": "«&nbsp;Je n'ai pas de labneh&nbsp;: par quoi le remplacer&nbsp;?&nbsp;»",
-  "app3.warn": "Substitution suggérée par l'IA, non validée par Arthur et Thierry. Testez-la avant de vous y fier.",
+  "app.sub": "Index par ingrédient · Ajustement des portions · Liste de courses",
+  "app.more": "Scan du frigo · Astuces pour trouver les ingrédients rares · Planificateur de repas hebdomadaire · et bien plus à venir",
+  "app1.title": "Index par ingrédient principal",
+  "app1.body": "Un index des recettes classées par ingrédient principal.",
+  "app1.quote": "«&nbsp;J'ai un kilo de carottes.&nbsp;»",
+    "app2.title": "Ajustement automatique des portions",
+  "app2.body": "Les quantités sont recalculées automatiquement selon le nombre de convives choisi.",
+  "app2.quote": "«&nbsp;La recette est pour quatre et nous serons neuf.&nbsp;»",
+    "app3.title": "Liste de courses automatique",
+  "app3.body": "Une liste de courses générée automatiquement à partir d'un menu ou des recettes choisies.",
+  "app3.quote": "«&nbsp;J'oublie toujours quelque chose et je dois y retourner.&nbsp;»",
     "phone.tbd": "À définir",
   "gallery.link": "Découvrez 6 recettes du livre →",
   "hero.phone": "Aperçu de la page d'accueil de l'application",
