@@ -67,6 +67,7 @@
   .hero-imgs { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: stretch; }
   .hero-imgs img { width: 100%; min-width: 0; height: auto; align-self: start; display: block; border-radius: 2px; box-shadow: 0 2px 4px rgba(36,40,47,.06), 0 18px 40px rgba(36,40,47,.12); }
   .hero-phone { min-width: 0; align-self: start; }
+  .hero-imgs img.hero-phone-img { box-shadow: none; border-radius: 0; background: none; width: 100%; max-width: 100%; height: auto; max-height: calc((100cqw - 16px) / 2.35 * 1.35 * 1.4152); margin: 0 auto; }
 
   section.block { padding: 100px 24px 0; }
   .block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #E2DDD4; padding-bottom: 14px; margin-bottom: 36px; }
@@ -189,12 +190,7 @@
       </div>
       <div class="hero-imgs">
         <img id="book-cover" width="1309" height="1852" data-src-en="assets/couverture-livre-en.png" data-src-fr="assets/couverture-livre-fr.png" alt="La Brélie book cover — Family Recipes and Flavours of the World" data-i18n-alt="hero.cover.alt">
-        <div class="hero-phone app-shot-frame">
-          <div class="phone-status"><span>9:41</span><svg width="52" height="12" viewBox="0 0 52 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1" fill="#24282F"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#24282F"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#24282F"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#24282F"/><rect x="25" y="0.5" width="24" height="11" rx="3.2" fill="none" stroke="#24282F" stroke-opacity=".45"/><rect x="27" y="2.5" width="20" height="7" rx="2" fill="#24282F"/><rect x="50" y="4" width="2" height="4" rx="1" fill="#24282F" fill-opacity=".45"/></svg></div>
-          <div class="phone-island"></div>
-          <div class="phone-tbd" data-i18n="hero.phone">App landing page preview</div>
-          <div class="phone-home"></div>
-        </div>
+        <img id="app-phone" class="hero-phone-img" data-src-en="assets/app-phone-en.png" data-src-fr="assets/app-phone-fr.png" alt="The La Brélie app — home screen" data-i18n-alt="hero.phone.alt">
       </div>
     </div>
   </section>
@@ -457,7 +453,7 @@
   "app3.quote": "«&nbsp;J'oublie toujours quelque chose et je dois y retourner.&nbsp;»",
     "phone.tbd": "À définir",
   "gallery.link": "Découvrez 6 recettes du livre →",
-  "hero.phone": "Aperçu de la page d'accueil de l'application",
+  "hero.phone.alt": "L'application La Brélie — page d'accueil",
   "gal.title": "Galerie",
   "gal.sub": "Six recettes du livre",
   "gal.dish": "photo du plat",
@@ -529,12 +525,11 @@
       a.setAttribute("href", a.getAttribute(lang === "fr" ? "data-href-fr" : "data-href-en"));
     });
 
-    // The book cover has an English and a French version.
-    var cover = document.getElementById("book-cover");
-    if (cover) {
-      var want = cover.getAttribute(lang === "fr" ? "data-src-fr" : "data-src-en");
-      if (cover.getAttribute("src") !== want) cover.setAttribute("src", want);
-    }
+    // The book cover and the app screenshot each have an English and a French version.
+    document.querySelectorAll("[data-src-en]").forEach(function (el) {
+      var want = el.getAttribute(lang === "fr" ? "data-src-fr" : "data-src-en");
+      if (want && el.getAttribute("src") !== want) el.setAttribute("src", want);
+    });
   }
 
   function rememberLang(lang) {
@@ -564,11 +559,11 @@
 
   // Load the other cover in the background so switching language is instant.
   (function () {
-    var cover = document.getElementById("book-cover");
-    if (!cover) return;
-    ["data-src-en", "data-src-fr"].forEach(function (a) {
-      var u = cover.getAttribute(a);
-      if (u) { var img = new Image(); img.src = u; }
+    document.querySelectorAll("[data-src-en]").forEach(function (el) {
+      ["data-src-en", "data-src-fr"].forEach(function (a) {
+        var u = el.getAttribute(a);
+        if (u) { var img = new Image(); img.src = u; }
+      });
     });
   })();
 
